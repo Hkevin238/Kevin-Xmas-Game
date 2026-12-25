@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>This is for you my Best Friend</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #071b14;
+    --card: #103b29;
+    --text: #ffffff;
+    --muted: #dddddd;
+    --gold: #ffd700;
+    --red: #b51f32;
+}
+
+body.light {
+    --bg: #fff9ec;
+    --card: #ffffff;
+    --text: #26382e;
+    --muted: #555555;
+    --gold: #b8860b;
+    --red: #c62838;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+
+/* TOP SETTINGS */
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+.topbar select,
+.topbar button {
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid var(--gold);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+    linear-gradient(#0008,#0009),
+    url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1600")
+    center/cover;
+    transition: background 1s;
+}
+
+.hero-content {
+    padding: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 5vw, 43px);
+    margin-bottom: 15px;
+}
+
+.kevin {
+    font-size: 34px;
+    color: #ffd700;
+    opacity: 0;
+    transition: 1s;
+}
+
+.kevin.show {
+    opacity: 1;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* MAIN */
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 15px 50px;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.message {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* NUMBERS */
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.number {
+    padding: 19px 5px;
+    background: #145c38;
+    border: 1px solid #d8b34a;
+    border-radius: 10px;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.number:hover {
+    background: #b51f32;
+    transform: translateY(-4px);
+}
+
+/* RESULT */
+.result {
+    display: none;
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.result h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.whatsapp {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 22px;
+    background: #25d366;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 390px;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+}
+
+.modal-box h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.modal-box p {
+    line-height: 1.6;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.modal-box button {
+    width: 100%;
+    padding: 13px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.modal-box button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    background: var(--card);
+    border-top: 1px solid var(--gold);
+    color: var(--gold);
+    line-height: 1.8;
+}
+
+@media(max-width: 450px) {
+    .number-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE AND THEME -->
+<div class="topbar">
+
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">🇬🇧 English</option>
+        <option value="rw">🇷🇼 Kinyarwanda</option>
+        <option value="fr">🇫🇷 Français</option>
+    </select>
+
+    <button onclick="toggleTheme()" id="themeButton">
+        🌙 Dark Mode
+    </button>
+
+</div>
+
+<!-- HEADER -->
+<header class="hero" id="hero">
+
+    <div class="hero-content">
+
+        <h1 id="title">
+            This is for you my Best Friend ❤️
+        </h1>
+
+        <div class="kevin" id="kevin">
+            KEVIN 🎄
+        </div>
+
+        <p id="heroText">
+            Merry Christmas! 🎅<br>
+            You are special, and this little surprise
+            is made especially for you. ❤️
+        </p>
+
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<main>
+
+    <h2 class="subtitle" id="subtitle">
+        🎁 Choose Your Christmas Gift
+    </h2>
+
+    <p class="message" id="instruction">
+        Christmas is about love, friendship and happiness.
+        <br>
+        Choose one number and discover your special surprise!
+        <br>
+        Your choice is one way of showing appreciation
+        and respect for your friend Kevin. ❤️
+    </p>
+
+    <div class="number-grid" id="numberGrid"></div>
+
+    <!-- RESULT -->
+    <div class="result" id="result">
+
+        <h2 id="resultTitle">
+            🎄 Your Christmas Surprise!
+        </h2>
+
+        <p id="resultText"></p>
+
+        <a id="whatsappLink"
+           class="whatsapp"
+           target="_blank"
+           rel="noopener">
+            Send to Kevin on WhatsApp 💚
+        </a>
+
+    </div>
+
+</main>
+
+<!-- NAME MODAL -->
+<div class="modal" id="nameModal">
+
+    <div class="modal-box">
+
+        <h2 id="modalTitle">
+            🎅 One Little Thing!
+        </h2>
+
+        <p id="modalText">
+            Before discovering your gift,
+            tell us your beautiful name. ❤️
+        </p>
+
+        <input
+            type="text"
+            id="userName"
+            placeholder="Enter your full name"
+            maxlength="60"
+        >
+
+        <button onclick="revealGift()" id="revealButton">
+            Reveal My Surprise 🎁
+        </button>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p id="footerText">
+        This's the Xmass Suprise from your friend Kevin ❤️
+    </p>
+
+    <small>🎄 Merry Christmas | 2026 🎄</small>
+
+</footer>
+
+<script>
+
+// ===================================
+// FORMSPREE CONFIGURATION
+// ===================================
+
+const FORMSPREE_ENDPOINT =
+"https://formspree.io/f/xbgyqgew";
+
+const WHATSAPP_NUMBER = "250732463273";
+
+
+// ===================================
+// CHRISTMAS CHALLENGES
+// ===================================
+
+const challenges = {
+
+en: [
+"Send me 1k",
+"Send me 5k",
+"Send me 3k",
+"Send me 8k",
+"Send me a Take away package",
+"Send me 10k",
+"Call me now",
+"Send me some Gift",
+"Send me an emoji of heart",
+"Tell me your 5 Secrets",
+"Send me 15k",
+"Send me 10k",
+"Send me 500Frw",
+"Send me 20k",
+"Send me 5k",
+"Send me 18k",
+"Send me your 4 images",
+"Send me 14k",
+"Send me 17k",
+"Call me and Sing for me some song"
+],
+
+rw: [
+"Nyohereza 1k",
+"Nyohereza 5k",
+"Nyohereza 3k",
+"Nyohereza 8k",
+"Nyohereza ibyo kurya byo kujyana",
+"Nyohereza 10k",
+"Mpamagara nonaha",
+"Nyohereza impano",
+"Nyohereza emoji y'umutima",
+"Mbwira amabanga yawe 5",
+"Nyohereza 15k",
+"Nyohereza 10k",
+"Nyohereza 500Frw",
+"Nyohereza 20k",
+"Nyohereza 5k",
+"Nyohereza 18k",
+"Nyohereza amafoto yawe 4",
+"Nyohereza 14k",
+"Nyohereza 17k",
+"Mpamagara unyimbe indirimbo"
+],
+
+fr: [
+"Envoie-moi 1k",
+"Envoie-moi 5k",
+"Envoie-moi 3k",
+"Envoie-moi 8k",
+"Envoie-moi un repas à emporter",
+"Envoie-moi 10k",
+"Appelle-moi maintenant",
+"Envoie-moi un cadeau",
+"Envoie-moi un emoji de cœur",
+"Raconte-moi tes 5 secrets",
+"Envoie-moi 15k",
+"Envoie-moi 10k",
+"Envoie-moi 500Frw",
+"Envoie-moi 20k",
+"Envoie-moi 5k",
+"Envoie-moi 18k",
+"Envoie-moi 4 photos de toi",
+"Envoie-moi 14k",
+"Envoie-moi 17k",
+"Appelle-moi et chante une chanson pour moi"
+]
+
+};
+
+
+// ===================================
+// TRANSLATIONS
+// ===================================
+
+const translations = {
+
+en: {
+title:"This is for you my Best Friend ❤️",
+hero:"Merry Christmas! 🎅<br>You are special, and this little surprise is made especially for you. ❤️",
+subtitle:"🎁 Choose Your Christmas Gift",
+instruction:"Christmas is about love, friendship and happiness.<br>Choose one number and discover your special surprise!<br>Your choice is one way of showing appreciation and respect for your friend Kevin. ❤️",
+modalTitle:"🎅 One Little Thing!",
+modalText:"Before discovering your gift, tell us your beautiful name. ❤️",
+placeholder:"Enter your full name",
+reveal:"Reveal My Surprise 🎁",
+resultTitle:"🎄 Your Christmas Surprise!",
+footer:"This's the Xmass Suprise from your friend Kevin ❤️",
+whatsapp:"Send to Kevin on WhatsApp 💚",
+hello:"Hello",
+selected:"You selected number",
+challenge:"Your special challenge is"
+},
+
+rw: {
+title:"Iyi ni impano yawe nshuti yanjye ❤️",
+hero:"Noheli nziza! 🎅<br>Uri inshuti y'agaciro, kandi iyi surprise nayiteguriye wowe by'umwihariko. ❤️",
+subtitle:"🎁 Hitamo Impano yawe ya Noheli",
+instruction:"Noheli ni igihe cy'urukundo, ubucuti n'ibyishimo.<br>Hitamo umubare umwe umenye surprise yawe!<br>Hitamo ugaragaza ko wubaha kandi uha agaciro inshuti yawe Kevin. ❤️",
+modalTitle:"🎅 Ikintu kimwe gusa!",
+modalText:"Mbere yo kubona impano yawe, tubwire amazina yawe meza. ❤️",
+placeholder:"Andika amazina yawe",
+reveal:"Mpa Surprise yanjye 🎁",
+resultTitle:"🎄 Surprise yawe!",
+footer:"This's the Xmass Suprise from your friend Kevin ❤️",
+whatsapp:"Ohereza kuri WhatsApp ya Kevin 💚",
+hello:"Muraho",
+selected:"Wahisemo umubare",
+challenge:"Igikorwa cyawe ni"
+},
+
+fr: {
+title:"Ceci est pour toi mon meilleur ami ❤️",
+hero:"Joyeux Noël! 🎅<br>Tu es spécial et cette surprise est préparée spécialement pour toi. ❤️",
+subtitle:"🎁 Choisis ton cadeau de Noël",
+instruction:"Noël est une fête d'amour, d'amitié et de bonheur.<br>Choisis un numéro et découvre ta surprise!<br>Montre ton respect et ton appréciation pour ton ami Kevin. ❤️",
+modalTitle:"🎅 Une petite chose!",
+modalText:"Avant de découvrir ton cadeau, donne-nous ton joli nom. ❤️",
+placeholder:"Entre ton nom complet",
+reveal:"Découvrir ma surprise 🎁",
+resultTitle:"🎄 Ta surprise de Noël!",
+footer:"This's the Xmass Suprise from your friend Kevin ❤️",
+whatsapp:"Envoyer à Kevin sur WhatsApp 💚",
+hello:"Bonjour",
+selected:"Tu as choisi le numéro",
+challenge:"Ton défi spécial est"
+}
+
+};
+
+
+// ===================================
+// GLOBAL VARIABLES
+// ===================================
+
+let currentLanguage = "en";
+let selectedNumber = 0;
+
+
+// ===================================
+// GENERATE NUMBERS 1 - 20
+// ===================================
+
+const grid = document.getElementById("numberGrid");
+
+for(let i = 1; i <= 20; i++) {
+
+    const button = document.createElement("button");
+
+    button.className = "number";
+    button.textContent = i;
+
+    button.onclick = () => {
+
+        selectedNumber = i;
+
+        document.getElementById("nameModal")
+            .style.display = "flex";
+
+        document.getElementById("userName").focus();
+
+    };
+
+    grid.appendChild(button);
+
+}
+
+
+// ===================================
+// LANGUAGE SYSTEM
+// ===================================
+
+function changeLanguage() {
+
+    currentLanguage =
+        document.getElementById("language").value;
+
+    const t = translations[currentLanguage];
+
+    document.documentElement.lang =
+        currentLanguage === "rw" ? "rw" : currentLanguage;
+
+    document.getElementById("title").textContent = t.title;
+
+    document.getElementById("heroText").innerHTML = t.hero;
+
+    document.getElementById("subtitle").textContent = t.subtitle;
+
+    document.getElementById("instruction").innerHTML = t.instruction;
+
+    document.getElementById("modalTitle").textContent = t.modalTitle;
+
+    document.getElementById("modalText").textContent = t.modalText;
+
+    document.getElementById("userName").placeholder = t.placeholder;
+
+    document.getElementById("revealButton").textContent = t.reveal;
+
+    document.getElementById("resultTitle").textContent = t.resultTitle;
+
+    document.getElementById("footerText").textContent = t.footer;
+
+    document.getElementById("whatsappLink").textContent = t.whatsapp;
+
+}
+
+
+// ===================================
+// DARK AND LIGHT THEME
+// ===================================
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light");
+
+    const isLight =
+        document.body.classList.contains("light");
+
+    document.getElementById("themeButton").textContent =
+        isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+}
+
+
+// ===================================
+// REVEAL GIFT + FORMSPREE SUBMISSION
+// ===================================
+
+async function revealGift() {
+
+    const name =
+        document.getElementById("userName").value.trim();
+
+    if(name.length < 2) {
+
+        alert("Please enter your name!");
+
+        return;
+
+    }
+
+    const t = translations[currentLanguage];
+
+    const challenge =
+        challenges[currentLanguage][selectedNumber - 1];
+
+    // DISPLAY RESULT
+
+    const resultText =
+        document.getElementById("resultText");
+
+    resultText.replaceChildren();
+
+    const lines = [
+
+        t.hello + " " + name + " ❤️",
+
+        t.selected + " " + selectedNumber,
+
+        t.challenge + ":",
+
+        "🎁 " + challenge
+
+    ];
+
+    lines.forEach(line => {
+
+        const p = document.createElement("p");
+
+        p.textContent = line;
+
+        resultText.appendChild(p);
+
+    });
+
+
+    // PREPARE FORMSPREE DATA
+
+    const formData = new FormData();
+
+    formData.append("Player Name", name);
+
+    formData.append("Selected Number", selectedNumber);
+
+    formData.append("Challenge", challenge);
+
+    formData.append("Language", currentLanguage);
+
+    formData.append("Date", new Date().toLocaleString());
+
+    formData.append("Project", "Kevin Christmas Game");
+
+
+    // DISABLE BUTTON WHILE SENDING
+
+    const revealButton =
+        document.getElementById("revealButton");
+
+    revealButton.disabled = true;
+
+    revealButton.textContent = "Sending...";
+
+
+    try {
+
+        // SEND TO FORMSPREE
+
+        const response = await fetch(
+            FORMSPREE_ENDPOINT,
+            {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if(!response.ok) {
+
+            throw new Error("Submission failed");
+
+        }
+
+
+        // PREPARE WHATSAPP MESSAGE
+
+        const message =
+
+            "🎄 CHRISTMAS GAME - KEVIN 🎄\n\n" +
+
+            "Player Name: " + name + "\n" +
+
+            "Selected Number: " + selectedNumber + "\n" +
+
+            "Challenge: " + challenge + "\n" +
+
+            "Language: " + currentLanguage + "\n\n" +
+
+            "Merry Christmas! ❤️";
+
+
+        document.getElementById("whatsappLink").href =
+
+            "https://wa.me/" + WHATSAPP_NUMBER +
+
+            "?text=" + encodeURIComponent(message);
+
+
+        // SHOW RESULT AFTER SUCCESSFUL SUBMISSION
+
+        document.getElementById("nameModal")
+            .style.display = "none";
+
+        document.getElementById("result")
+            .style.display = "block";
+
+        document.getElementById("result")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        console.log("Player successfully registered!");
+
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert(
+            "Sorry! Your information could not be sent. Please try again."
+        );
+
+    } finally {
+
+        revealButton.disabled = false;
+
+        revealButton.textContent = t.reveal;
+
+    }
+
+}
+
+
+// ===================================
+// CHRISTMAS BACKGROUND ANIMATION
+// ===================================
+
+let showKevin = false;
+
+setInterval(() => {
+
+    showKevin = !showKevin;
+
+    const hero = document.getElementById("hero");
+
+    const kevin = document.getElementById("kevin");
+
+    kevin.classList.toggle("show", showKevin);
+
+    if(showKevin) {
+
+        hero.style.backgroundImage =
+            "linear-gradient(135deg,#071b14,#145c38,#071b14)";
+
+    } else {
+
+        hero.style.backgroundImage =
+            'linear-gradient(#0008,#0009),url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1600")';
+
+    }
+
+}, 3000);
+
+</script>
+
+</body>
+</html>
